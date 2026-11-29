@@ -18,6 +18,9 @@ interface Review {
   id: string;
   reviewerName: string;
   reviewerTitle: string;
+  reviewerType?: "agent" | "sign_company";
+  city?: string;
+  state?: string;
   imageUrl: string;
   rating: number;
   text: string;
@@ -32,7 +35,20 @@ const initials = (name: string) =>
     .map((p) => p[0]?.toUpperCase())
     .join("");
 
-function Avatar({ src, name, size }: { src?: string; name: string; size: number }) {
+// Sign Company reviews pass `logo`: the whole logo is shown, not cropped to a circle.
+function Avatar({ src, name, size, logo = false }: { src?: string; name: string; size: number; logo?: boolean }) {
+  if (src && logo) {
+    return (
+      <Image
+        src={src}
+        alt={name}
+        width={size * 3}
+        height={size}
+        className="object-contain shrink-0"
+        style={{ height: size, width: "auto", maxWidth: size * 3 }}
+      />
+    );
+  }
   if (src) {
     return (
       <Image
@@ -69,10 +85,13 @@ function ReviewCard({ review }: { review: Review }) {
       </div>
       <p className="text-gray-700 text-sm leading-relaxed line-clamp-6 flex-1">&ldquo;{review.text}&rdquo;</p>
       <div className="flex items-center gap-3">
-        <Avatar src={review.imageUrl} name={review.reviewerName} size={44} />
+        <Avatar src={review.imageUrl} name={review.reviewerName} size={44} logo={review.reviewerType === "sign_company"} />
         <div className="min-w-0">
           <p className="font-semibold text-black truncate">{review.reviewerName}</p>
           {review.reviewerTitle && <p className="text-xs text-gray-500 truncate">{review.reviewerTitle}</p>}
+          {(review.city || review.state) && (
+            <p className="text-xs text-gray-400 truncate">{[review.city, review.state].filter(Boolean).join(", ")}</p>
+          )}
         </div>
       </div>
       {tagged && (
