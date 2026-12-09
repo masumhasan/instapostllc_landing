@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Open_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
 import { ConditionalLayout } from "@/components/conditional-layout";
 
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted variable fonts (latin): the Vercel build could not reliably fetch Google Fonts.
+const openSans = localFont({
+  src: "./fonts/open-sans-latin-wght-normal.woff2",
+  weight: "300 800",
   variable: "--font-opensans",
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 // Device-width viewport. Pinch-zoom is blocked with touch-action in globals.css: maximumScale/userScalable made iPad landscape keep the portrait width (blank strip on the right).
