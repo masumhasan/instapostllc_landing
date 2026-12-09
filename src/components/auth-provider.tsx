@@ -14,20 +14,20 @@ export type UserRole = string | null;
 export function getPortalUrl(role?: string | null): string {
   switch (role) {
     case "Admin":
-      return process.env.NEXT_PUBLIC_ADMIN_URL || "https://instapost-admin-portal.vercel.app";
+      return process.env.NEXT_PUBLIC_ADMIN_URL || "https://ipost-admin.vercel.app";
     case "Sign company":
-      return process.env.NEXT_PUBLIC_SIGN_COMPANY_URL || "https://instapost-portal.vercel.app";
+      return process.env.NEXT_PUBLIC_SIGN_COMPANY_URL || "https://ipost-sign.vercel.app";
     case "Installer":
     case "Photographer":
-      return process.env.NEXT_PUBLIC_INSTALLER_URL || "https://instapost-installer.vercel.app";
+      return process.env.NEXT_PUBLIC_INSTALLER_URL || "https://ipost-installer.vercel.app";
     case "Warehouse manager":
     case "Agent":
     case "Assistant":
     case "Team Lead":
     case "Office Manager":
-      return process.env.NEXT_PUBLIC_WAREHOUSE_URL || "https://instapost-warehouse.vercel.app";
+      return process.env.NEXT_PUBLIC_WAREHOUSE_URL || "https://ipost-warehouse.vercel.app";
     default:
-      return process.env.NEXT_PUBLIC_WAREHOUSE_URL || "https://instapost-warehouse.vercel.app";
+      return process.env.NEXT_PUBLIC_WAREHOUSE_URL || "https://ipost-warehouse.vercel.app";
   }
 }
 
@@ -47,7 +47,7 @@ interface AuthContextType {
   checkAuth: () => Promise<void>;
 }
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {

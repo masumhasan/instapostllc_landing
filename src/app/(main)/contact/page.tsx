@@ -2,7 +2,7 @@ import { ContactPageClient, type ContactUsSettings } from "@/components/contact/
 
 export const dynamic = "force-dynamic";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
 
 async function fetchContactSettings(): Promise<ContactUsSettings> {
   try {

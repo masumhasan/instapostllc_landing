@@ -5,7 +5,7 @@ import { FaqAccordionList, type LandingFaqItem } from "@/components/faq/FaqAccor
 
 export const dynamic = "force-dynamic";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
 
 async function fetchFaqs(): Promise<LandingFaqItem[]> {
   try {

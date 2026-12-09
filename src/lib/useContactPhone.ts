@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
 
 /** First phone number from the public `contact_us` setting (managed by staff). Empty string until loaded or when none is set. */
 export function useContactPhone(): string {

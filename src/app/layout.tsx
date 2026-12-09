@@ -17,8 +17,8 @@ const montserrat = Montserrat({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-// Fixed mobile viewport: no pinch-to-zoom (client request), so the layout never shifts on phones.
-export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1, userScalable: false };
+// Device-width viewport. Pinch-zoom is blocked with touch-action in globals.css: maximumScale/userScalable made iPad landscape keep the portrait width (blank strip on the right).
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export const metadata: Metadata = {
   title: "InstaSignTracker",

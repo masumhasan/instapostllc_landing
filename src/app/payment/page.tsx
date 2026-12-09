@@ -36,7 +36,7 @@ export default function PaymentPage() {
         howDidYouHear: step1.howDidYouHear || "",
       };
 
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
       const res = await fetch(`${apiBase}/auth/sign-up`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -66,9 +66,9 @@ export default function PaymentPage() {
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Complete registration</h1>
           <button
             onClick={() => router.push("/")}
-            className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 text-white hover:bg-primary transition-colors"
+            className="flex size-7 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100"
           >
-            <X className="w-5 h-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 

@@ -52,7 +52,7 @@ export default function OTPVerificationPage() {
     const email = sessionStorage.getItem("reset_email") || "";
     setLoading(true);
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
       const res = await fetch(`${apiBase}/auth/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

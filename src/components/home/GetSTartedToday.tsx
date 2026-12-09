@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useContactPhone } from "@/lib/useContactPhone";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
 
 const GetSTartedToday = () => {
   const [formData, setFormData] = useState({

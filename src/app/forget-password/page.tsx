@@ -24,7 +24,7 @@ export default function ForgetPasswordPage() {
     setErrorMessage("");
     setLoading(true);
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || "https://instapost-backend.vercel.app";
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
       sessionStorage.setItem("reset_email", email);
       await fetch(`${apiBase}/auth/forgot-password`, {
         method: "POST",
