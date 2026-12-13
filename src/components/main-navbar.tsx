@@ -18,7 +18,7 @@ import { useTheme } from "@/components/theme-provider";
 import { useAuth, getPortalUrl } from "@/components/auth-provider";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import logo from "../assets/logo.png";
+import logo from "../assets/instapost-logo.svg";
 
 const navItems = [
   { href: "/", label: "Home" },

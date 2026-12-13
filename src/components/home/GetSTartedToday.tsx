@@ -12,6 +12,7 @@ import {
   Send,
 } from "lucide-react";
 import { useContactPhone } from "@/lib/useContactPhone";
+import { formatPhone } from "@/lib/formatPhone";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://ipost-backend.vercel.app";
 
@@ -169,7 +170,7 @@ const GetSTartedToday = () => {
                     placeholder="+1234567890"
                     value={formData.phone}
                     onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
+                      setFormData({ ...formData, phone: formatPhone(e.target.value) })
                     }
                     className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                   />

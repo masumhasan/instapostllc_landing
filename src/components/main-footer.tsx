@@ -1,7 +1,7 @@
 import Link from "next/link";
 import QuickCall from "./home/QuickCall";
 import Image from "next/image";
-import logo from "../assets/logo.png";
+import logo from "../assets/instapost-logo.svg";
 import { FooterSocialLinks } from "./FooterSocialLinks";
 
 const footerLinks = {
@@ -26,7 +26,7 @@ export function MainFooter() {
             {/* Left Side - Logo and Description */}
             <div>
               
-              <Link href="/" className="flex items-center gap-2">
+              <Link href="/" className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 mb-4">
                 <Image src={logo} alt="Logo" width={160} height={40} />
               </Link>
               <p className="text-sm text-gray-400 mb-6 max-w-md">

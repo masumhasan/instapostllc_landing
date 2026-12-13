@@ -2,7 +2,7 @@
 
 import { Calendar, Phone } from "lucide-react";
 import Image from "next/image";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/instapost-logo.svg";
 import { phoneHref, useContactPhone } from "@/lib/useContactPhone";
 
 const QuickCall = () => {
@@ -28,8 +28,8 @@ const QuickCall = () => {
             <Image
               src={logo}
               alt="InstaSignTracker"
-              width={80}
-              height={80}
+              width={360}
+              height={92}
               className="h-8 sm:h-12 w-auto"
             />
           </div>

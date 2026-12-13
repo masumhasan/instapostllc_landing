@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { useAuth } from "@/components/auth-provider";
 import authImg from "../../assets/auth.png";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/instapost-logo.svg";
 
 export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -67,8 +67,8 @@ export default function SignInPage() {
             <Image
               src={logo}
               alt="Insta Sign Tracker"
-              width={400}
-              height={400}
+              width={360}
+              height={92}
               className="w-56 h-auto"
               priority
             />
