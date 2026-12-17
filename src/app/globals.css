@@ -235,3 +235,10 @@ html {
     font-size: 16px;
   }
 }
+
+/* Never let a stray wide element widen the page: the browser would shrink or shift it on tablets (blank strip on the right in landscape). */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
