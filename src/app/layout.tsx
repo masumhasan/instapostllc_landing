@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import ViewportRefresh from "@/components/ViewportRefresh";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/components/auth-provider";
 import { ConditionalLayout } from "@/components/conditional-layout";
@@ -38,6 +39,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <AuthProvider>
+            <ViewportRefresh />
             <ConditionalLayout>{children}</ConditionalLayout>
           </AuthProvider>
         </ThemeProvider>
