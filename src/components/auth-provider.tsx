@@ -121,6 +121,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!token || !u) {
         throw new Error("Invalid response from authentication server");
       }
+      if (u.mustChangePassword) {
+        // Staff set or reset this password: the new password is chosen in the portal after sign-in, not here.
+        fetch(`${BACKEND_URL}/auth/logout`, { method: "POST", credentials: "include" }).catch(() => {});
+        throw new Error("Your password was reset by an administrator. Please sign in to your portal once to choose a new password.");
+      }
 
       localStorage.setItem("auth_token", token);
       localStorage.setItem("token", token);
